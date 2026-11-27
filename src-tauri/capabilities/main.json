@@ -1,0 +1,6 @@
+{
+  "identifier": "main",
+  "description": "Permissions for the local workspace",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

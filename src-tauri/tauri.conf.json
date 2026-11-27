@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ChromaDesk",
+  "version": "1.0.0",
+  "identifier": "local.chromadesk.camera-profile",
+  "build": { "frontendDist": "../ui" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      { "title": "ChromaDesk · 相机校色", "width": 1270, "height": 850, "minWidth": 900, "minHeight": 650, "center": true, "visible": true, "dragDropEnabled": true }
+    ],
+    "security": { "csp": "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src ipc: http://ipc.localhost" }
+  },
+  "bundle": { "active": false, "icon": ["icons/icon.ico"] }
+}

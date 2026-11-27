@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChromaDesk</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="reference.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>ChromaDesk</span></div>
+    <span class="separator"></span><span class="app-label">相机校色工作台</span>
+    <button id="settings-open" class="subtle settings-button"><span aria-hidden="true">⚙</span> 工具设置</button>
+  </header>
+  <main class="workspace">
+    <section class="image-panel" aria-labelledby="preview-title">
+      <div class="panel-head">
+        <div><h1 id="preview-title">色卡照片</h1><p id="photo-detail">Spyder Checkr Photo · 48 色块</p></div>
+        <button id="replace" class="secondary" hidden>更换照片</button>
+      </div>
+      <div id="stage" class="stage">
+        <div id="empty" class="empty">
+          <div class="target-art" aria-hidden="true"><div id="chart-art"></div></div>
+          <h2>导入一张色卡照片</h2>
+          <p>将包含 Spyder Checkr Photo 两页色卡的照片拖到此处。</p>
+          <button id="import" class="primary"><span aria-hidden="true">↑</span> 选择照片</button>
+          <div class="format-note">DNG / RAW / TIFF / JPEG / PNG</div>
+        </div>
+        <div id="preview" class="preview" hidden>
+          <div id="surface" class="surface">
+            <img id="picture" alt="待取样的色卡照片" draggable="false">
+            <img id="corrected-picture" alt="当前 DCP 校准后的色卡照片" draggable="false" hidden>
+            <canvas id="overlay" aria-label="色块选点区域"></canvas>
+          </div>
+        </div>
+        <div id="comparison-label" class="comparison-label" hidden>已应用当前 DCP</div>
+      </div>
+      <div class="preview-footer">
+        <span id="preview-track">导入后标记两页色卡的角点</span>
+        <div class="preview-actions">
+          <button id="swatches" class="secondary" aria-pressed="true" hidden>标准色</button>
+          <button id="compare" class="secondary compare-button" hidden disabled>按住预览 DCP</button>
+          <div id="zoom-controls" class="zoom" hidden>
+            <button id="rotate-left" title="向左旋转" aria-label="向左旋转">↶</button>
+            <button id="rotate-right" title="向右旋转" aria-label="向右旋转">↷</button>
+            <button id="zoom-out" title="缩小" aria-label="缩小">−</button>
+            <button id="zoom-reset" title="适合窗口">适合窗口</button>
+            <button id="zoom-in" title="放大" aria-label="放大">+</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <aside class="sidebar" aria-label="校色设置">
+      <section class="card">
+        <h2><span class="step">1</span> 标记色卡</h2>
+        <p class="description">按下方高亮色块的颜色和相邻色块，在照片上找到对应色块并点击中心。</p>
+        <div class="panel-tabs" id="panel-tabs">
+          <button id="left" class="panel-tab active" aria-pressed="true"><span>辅助色卡 <small>A–D</small></span><span id="left-count" class="counter">0 / 4</span></button>
+          <button id="right" class="panel-tab" aria-pressed="false"><span>主色卡 <small>E–H</small></span><span id="right-count" class="counter">0 / 4</span></button>
+        </div>
+        <div id="patch-guide" class="patch-guide" hidden>
+          <canvas id="guide-chart" width="332" height="222" aria-label="标准色卡位置图"></canvas>
+          <div class="patch-next">
+            <span id="next-swatch" class="next-swatch" aria-hidden="true"></span>
+            <span id="next-patch" aria-live="polite"></span>
+          </div>
+        </div>
+        <div id="alignment-tip" class="alignment-tip">按色卡图定位，照片可保持任意旋转方向。</div>
+        <div class="point-actions"><button id="undo" class="link-button" disabled>撤销一点</button><button id="reset" class="link-button" disabled>清除全部</button></div>
+      </section>
+      <section class="card">
+        <h2><span class="step">2</span> 输出配置</h2>
+        <label for="profile-name">配置名称</label>
+        <input type="text" id="profile-name" maxlength="100" value="Spyder Checkr Photo">
+        <div id="model-field">
+          <label for="camera-model">相机型号</label>
+          <input type="text" id="camera-model" maxlength="100" placeholder="从照片读取，也可手动填写">
+        </div>
+        <div class="fields">
+          <div><label for="format">文件格式</label><select id="format"><option value="dcp">DCP · Adobe RAW</option><option value="icc">ICC · 输入配置</option></select></div>
+          <div><label for="illuminant">拍摄光源</label><select id="illuminant">
+            <option value="D65">D65 · 6500 K</option><option value="D55">D55 · 5500 K</option>
+            <option value="D50">D50 · 5000 K</option><option value="D75">D75 · 7500 K</option>
+            <option value="StdA">钨丝灯 · 2850 K</option><option value="ISOStudioTungsten">钨丝灯 · 3200 K</option>
+          </select></div>
+        </div>
+        <p id="format-help" class="description format-help">DCP 可用于 Lightroom Classic 与 Adobe Camera Raw 的 RAW 显影。</p>
+      </section>
+      <div id="feedback" class="feedback" role="status" hidden></div>
+      <button id="export" class="primary export" disabled>生成校准文件 <span aria-hidden="true">↗</span></button>
+      <button id="reveal" class="secondary reveal" hidden>在文件资源管理器中显示</button>
+    </aside>
+  </main>
+  <dialog id="settings">
+    <div class="dialog-head"><h2>工具设置</h2><button id="settings-close" class="subtle" aria-label="关闭">✕</button></div>
+    <p class="description">设置保存在本机。可以使用桌面上现有的工具，也可以指定其他安装位置。</p>
+    <label for="scanin-path">ArgyllCMS · scanin.exe</label>
+    <div class="path-field"><input id="scanin-path" readonly><button class="secondary" data-tool="scanin">选择</button></div>
+    <label for="dcamprof-path">DCamProf · dcamprof.exe</label>
+    <div class="path-field"><input id="dcamprof-path" readonly><button class="secondary" data-tool="dcamprof">选择</button></div>
+    <p id="decoder-status" class="description"></p>
+    <p id="settings-error" class="settings-error" role="status"></p>
+  </dialog>
+</body>
+</html>

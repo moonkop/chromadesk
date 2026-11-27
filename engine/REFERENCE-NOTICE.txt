@@ -1,0 +1,11 @@
+Datacolor Spyder Checkr Photo CIE Lab measurements
+Credit: Daniel Hauck, 20 December 2022
+Source: darktable src/common/colorchecker.h, spyder_photo
+Source URL: https://github.com/darktable-org/darktable/blob/c247126f9a7a2c3cdfc0f675a7698c24710438ca/src/common/colorchecker.h
+Fetched source SHA-256: 0c7548d9abd81bab8f4307ab244bdc048618f9937aaf7aa4ac5ff41e7e76d524
+Copyright (C) 2020-2023 darktable developers
+
+spyder-photo.json transcribes the 48 patch IDs and numeric Lab values.
+make_reference_swatches.py converts these values into approximate sRGB swatches in ../ui/reference.js.
+The source file is licensed under GNU GPL version 3 or any later version.
+See GPL-3.0-darktable.txt.
